@@ -3,3 +3,11 @@ global:
 providers:
   kubernetesCRD:
     safeNaming: true
+ports: 
+  web: 
+    http:
+      redirections: 
+        entryPoint:
+          to: websecure
+          scheme: https
+          permanent: true
