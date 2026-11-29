@@ -7,11 +7,17 @@ terraform {
       version = "~> 4.0"
     }
 
+    azuread = {
+      source  = "hashicorp/azuread"
+      version = "~> 3.0"
+    }
+
     random = {
       source  = "hashicorp/random"
       version = "~> 3.6"
     }
   }
+
   backend "azurerm" {
     resource_group_name  = "rg-barrelbook-tfstate"
     storage_account_name = "stbarrelbooktfbvvxop"
