@@ -25,7 +25,7 @@ spec:
         fsGroupChangePolicy: OnRootMismatch
       containers:
         - name: app
-          image: docker.io/library/barrelbook:dev
+          image: barrelbook
           imagePullPolicy: IfNotPresent
           ports:
             - name: http

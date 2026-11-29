@@ -3,8 +3,6 @@ kind: Ingress
 metadata: 
   name: barrelbook
   namespace: barrelbook
-  annotations:
-    cert-manager.io/cluster-issuer: barrelbook-ca
   labels: 
     app: barrelbook
     component: web
@@ -12,10 +10,10 @@ spec:
   ingressClassName: traefik
   tls: 
     - hosts: 
-        - barrelbook.localhost
+        - barrelbook.example.com
       secretName: barrelbook-tls
   rules:
-    - host: barrelbook.localhost
+    - host: barrelbook.example.com
       http:
         paths:
           - path: /
