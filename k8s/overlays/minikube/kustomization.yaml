@@ -6,7 +6,7 @@ resources:
 images:
   - name: barrelbook
     newName: docker.io/library/barrelbook
-    newTag: dev
+    newTag: 0.2.0
 
 patches:
   - target:                             
