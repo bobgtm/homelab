@@ -3,6 +3,14 @@
 *.env
 .env
 
+# terraform exclusions
+infra/.terraform
+*.tfstate
+*.tfstate.*
+tfplan
+*.tfvars
+crash.log
+
 # App based exclusions
 src/bourbon/images/uploads/
 src/usersc/vericode_secret.php
