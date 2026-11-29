@@ -64,7 +64,15 @@ spec:
           volumeMounts:
             - name: uploads
               mountPath: /var/www/html/bourbon/images/uploads
+            - name: vericode
+              mountPath: /var/www/html/usersc/vericode_secret.php
+              subPath: vericode_secret.php
+              readOnly: true
       volumes: 
         - name: uploads
           persistentVolumeClaim: 
             claimName: barrelbook-uploads
+        - name: vericode
+          secret: 
+            secretName: barrelbook-vericode
+            defaultMode: 0440

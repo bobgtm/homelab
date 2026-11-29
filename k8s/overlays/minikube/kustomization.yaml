@@ -23,3 +23,8 @@ patches:
         path: /metadata/annotations
         value:
           cert-manager.io/cluster-issuer: barrelbook-ca
+secretGenerator:
+  - name: barrelbook-vericode
+    namespace: barrelbook
+    files: 
+      - vericode_secret.php=secrets/vericode_secret.php
