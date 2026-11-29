@@ -8,8 +8,16 @@ terraform {
     }
 
     random = {
-      source = "hashicorp/random"
+      source  = "hashicorp/random"
+      version = "~> 3.6"
     }
+  }
+  backend "azurerm" {
+    resource_group_name  = "rg-barrelbook-tfstate"
+    storage_account_name = "stbarrelbooktfbvvxop"
+    container_name       = "tfstate"
+    key                  = "barrelbook.tfstate"
+    use_azuread_auth     = true
   }
 }
 
