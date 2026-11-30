@@ -1,0 +1,31 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../base
+
+images:
+  - name: barrelbook
+    newName: acrbarrelbookbvvxop.azurecr.io/barrelbook
+    newTag: 0.2.0
+
+patches:
+  - target:
+      kind: Ingress
+      name: barrelbook
+    patch: |-
+      - op: replace
+        path: /spec/rules/0/host
+        value: barrelbook-bvvxop.eastus.cloudapp.azure.com
+      - op: replace
+        path: /spec/tls/0/hosts/0
+        value: barrelbook-bvvxop.eastus.cloudapp.azure.com
+      - op: add
+        path: /metadata/annotations
+        value:
+          cert-manager.io/cluster-issuer: letsencrypt-prod
+
+secretGenerator:
+  - name: barrelbook-vericode
+    namespace: barrelbook
+    files:
+      - vericode_secret.php=secrets/vericode_secret.php

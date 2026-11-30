@@ -65,6 +65,7 @@ spec:
         - name: init
           secret:
             secretName: barrelbook-db-init
+            optional: true   
 ---
 apiVersion: v1
 kind: Service
