@@ -1,0 +1,4 @@
+service: 
+  annotations: 
+    service.beta.kubernetes.io/azure-dns-label-name: barrelbook-bvvxop
+
