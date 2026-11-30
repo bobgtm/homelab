@@ -24,12 +24,17 @@ resource "azurerm_container_registry" "main" {
 }
 
 resource "azurerm_kubernetes_cluster" "main" {
-  name                   = "aks-barrelbook"
-  resource_group_name    = azurerm_resource_group.main.name
-  location               = azurerm_resource_group.main.location
-  dns_prefix             = "barrelbook"
-  sku_tier               = "Free"
-  local_account_disabled = true
+  name                      = "aks-barrelbook"
+  resource_group_name       = azurerm_resource_group.main.name
+  location                  = azurerm_resource_group.main.location
+  dns_prefix                = "barrelbook"
+  sku_tier                  = "Free"
+  local_account_disabled    = true
+  oidc_issuer_enabled       = true
+  workload_identity_enabled = true
+  key_vault_secrets_provider {
+    secret_rotation_enabled = true
+  }
   azure_active_directory_role_based_access_control {
     azure_rbac_enabled = true
     tenant_id          = data.azuread_client_config.current.tenant_id
