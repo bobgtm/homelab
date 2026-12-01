@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: barrelbook-db                     # ← changed: the MySQL Deployment
+  namespace: barrelbook
+spec:
+  template:
+    spec:
+      serviceAccountName: barrelbook
+      containers:
+        - name: mysql                     # ← changed: the container name in base/db.yaml
+          volumeMounts:
+            - name: kv
+              mountPath: /mnt/secrets-store
+              readOnly: true
+      volumes:
+        - name: kv
+          csi:
+            driver: secrets-store.csi.k8s.io
+            readOnly: true
+            volumeAttributes:
+              secretProviderClass: barrelbook-kv
