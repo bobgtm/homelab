@@ -1,0 +1,10 @@
+givenName,surname,jobTitle,department,employeeId,usageLocation
+Liam,Patel,Software Engineer,Engineering,E1002,US
+Noah,Kim,Site Reliability Engineer,Engineering,E1003,US
+Mia,Lopez,Engineering Manager,Engineering,E1004,US
+Olivia,Brooks,Account Executive,Sales,E1005,US
+Ethan,Rivera,Sales Manager,Sales,E1006,US
+Zoe,Turner,Sales Development Rep,Sales,E1007,US
+Grace,Okafor,HR Manager,HR,E1008,US
+Lucas,Meyer,Recruiter,HR,E1009,US
+Hannah,Novak,Financial Analyst,Finance,E1010,US
