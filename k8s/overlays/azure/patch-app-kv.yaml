@@ -8,11 +8,15 @@ spec:
     spec:
       serviceAccountName: barrelbook
       containers:
-        - name: app                       
+        - name: app
           volumeMounts:
             - name: kv
               mountPath: /mnt/secrets-store
               readOnly: true
+            - name: totp                                           
+              mountPath: /var/www/html/usersc/includes/totp_key.php
+              subPath: totp_key.php                                
+              readOnly: true                                       
       volumes:
         - name: kv
           csi:
@@ -20,3 +24,7 @@ spec:
             readOnly: true
             volumeAttributes:
               secretProviderClass: barrelbook-kv
+        - name: totp                                              
+          secret:                                                 
+            secretName: barrelbook-totp                           
+            defaultMode: 0440                                     
