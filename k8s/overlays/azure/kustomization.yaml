@@ -27,4 +27,10 @@ patches:
           cert-manager.io/cluster-issuer: letsencrypt-prod
   - path: patch-app-kv.yaml
   - path: patch-db-kv.yaml
+  - path: patch-app-proxy.yaml
+configMapGenerator:
+  - name: barrelbook-proxy
+    namespace: barrelbook
+    files:
+      - trusted_proxies.php=config/trusted_proxies.php
 
