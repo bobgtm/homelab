@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: barrelbook-app
+  namespace: barrelbook
+spec:
+  template:
+    spec:
+      containers:
+        - name: app
+          volumeMounts:
+            - name: proxy
+              mountPath: /var/www/html/usersc/includes/trusted_proxies.php
+              subPath: trusted_proxies.php
+              readOnly: true
+      volumes:
+        - name: proxy
+          configMap:
+            name: barrelbook-proxy
