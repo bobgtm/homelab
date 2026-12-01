@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: barrelbook-app
+  namespace: barrelbook
+spec:
+  template:
+    spec:
+      serviceAccountName: barrelbook
+      containers:
+        - name: app                       
+          volumeMounts:
+            - name: kv
+              mountPath: /mnt/secrets-store
+              readOnly: true
+      volumes:
+        - name: kv
+          csi:
+            driver: secrets-store.csi.k8s.io
+            readOnly: true
+            volumeAttributes:
+              secretProviderClass: barrelbook-kv
